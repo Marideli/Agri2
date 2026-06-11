@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agrinho 2026 - Agro Forte, Futuro Sustentável</title>
+    <style>
+        /* Cores temáticas: Verde Natureza e Amarelo Palha/Ouro do Agro */
+        :root {
+            --primary-color: #2e7d32;
+            --secondary-color: #1b5e20;
+            --accent-color: #f57f17;
+            --bg-light: #f1f8e9;
+            --text-dark: #263238;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            padding: 2.5rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            color: #dcedc8;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .card {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+
+        h2 {
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+            border-bottom: 3px solid var(--accent-color);
+            padding-bottom: 0.3rem;
+            display: inline-block;
+        }
+
+        .grid-inputs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        @media (max-width: 600px) {
+            .grid-inputs {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        input[type="number"]:focus {
+            border-color: var(--primary-color);
+        }
+
+        button {
+            width: 100%;
+            background-color: var(--accent-color);
+            color: var(--white);
+            border: none;
+            padding: 1rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 1.5rem;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background-color: #e65100;
+        }
+
+        /* Área de Resultados */
+        .result-box {
+            display: none;
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .success {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            border: 2px solid #a5d6a7;
+        }
+
+        .warning {
+            background-color: #fff3e0;
+            color: #e65100;
+            border: 2px solid #ffcc80;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            color: #78909c;
+            font-size: 0.9rem;
+            border-top: 1px solid #cfd8dc;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Concurso Agrinho 2026</h1>
+        <p>"Agro forte, futuro sustentável: equilíbrio entre produção e meio ambiente"</p>
+    </header>
+
+    <main class="container">
+        
+        <!-- Seção de Introdução contextualizada com o tema -->
+        <section class="card">
+            <h2>O Desafio do Equilíbrio</h2>
+            <p>O desenvolvimento tecnológico no campo necessita caminhar lado a lado com as práticas de preservação. Uma propriedade sustentável garante alta produtividade sem esgotar os recursos naturais do solo, da água e da biodiversidade local.</p>
+        </section>
+
+        <!-- Ferramenta Interativa Front-End -->
+        <section class="card">
+            <h2>Simulador de Impacto Sustentável</h2>
+            <p>Insira os dados da sua propriedade rural para analisar se a proporção entre área produtiva e área protegida está em perfeito equilíbrio.</p>
+            
+            <div class="grid-inputs">
+                <div>
+                    <label for="lavoura">Área de Produção / Lavoura (Hectares):</label>
+                    <input type="number" id="lavoura" min="0" placeholder="Ex: 120">
+                </div>
+                <div>
+                    <label for="reserva">Área de Preservação / Reserva (Hectares):</label>
+                    <input type="number" id="reserva" min="0" placeholder="Ex: 30">
+                </div>
+            </div>
+
+            <button onclick="calcularEquilibrio()">Analisar Propriedade</button>
+
+            <div id="resultado" class="result-box"></div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Projeto Desenvolvido para a Categoria Programação Front-End HTML/CSS.</p>
+    </footer>
+
+    <!-- Lógica JavaScript para interatividade direta na tela -->
+    <script>
+        function calcularEquilibrio() {
+            const lavoura = parseFloat(document.getElementById('lavoura').value);
+            const reserva = parseFloat(document.getElementById('reserva').value);
+            const resultBox = document.getElementById('resultado');
+
+            if (isNaN(lavoura) || isNaN(reserva) || lavoura < 0 || reserva < 0) {
+                resultBox.style.display = 'block';
+                resultBox.className = 'result-box warning';
+                resultBox.innerHTML = '⚠️ Por favor, insira valores válidos maiores ou iguais a zero.';
+                return;
+            }
+
+            const total = lavoura + reserva;
+            if (total === 0) {
+                resultBox.style.display = 'block';
+                resultBox.className = 'result-box warning';
+                resultBox.innerHTML = '⚠️ A área total da propriedade não pode ser zero.';
+                return;
+            }
+
+            // Regra de negócio fictícia baseada no Código Florestal (20% de Reserva Legal para a maior parte do Sul/Sudeste)
+            const percentualReserva = (reserva / total) * 100;
+
+            resultBox.style.display = 'block';
+
+            if (percentualReserva >= 20) {
+                resultBox.className = 'result-box success';
+                resultBox.innerHTML = `🌱 <strong>Agro Forte e Sustentável!</strong> Sua propriedade possui ${percentualReserva.toFixed(1)}% de área preservada. Parabéns pelo equilíbrio ambiental!`;
+            } else {
+                resultBox.className = 'result-box warning';
+                resultBox.innerHTML = `🚜 <strong>Atenção!</strong> Sua área de preservação está em ${percentualReserva.toFixed(1)}%. Para atingir o equilíbrio ideal, tente expandir suas áreas de mata nativa ou reflorestamento.`;
+            }
+        }
+    </script>
+</body>
+</html>
